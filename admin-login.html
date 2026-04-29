@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Access | Online Library Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="login-layout container">
+      <div class="login-intro">
+        <p class="eyebrow">Admin Access</p>
+        <h1>Secure administrator login</h1>
+        <p>
+          Administrators can manage books, issue records, member activity, and overdue
+          items after logging in with the authorized admin account.
+        </p>
+        <div class="side-panel-actions">
+          <a href="index.html" class="btn btn-secondary">Back to Role Selection</a>
+        </div>
+      </div>
+
+      <div class="login-panels single-panel">
+        <article class="auth-panel login-panel">
+          <h3>Admin Login</h3>
+          <p>Use the configured admin account: <strong>admin@gmail.com</strong></p>
+          <form id="adminLoginForm" class="stack-form">
+            <input type="email" id="adminLoginEmail" placeholder="Admin email" value="admin@gmail.com" required>
+            <input type="password" id="adminLoginPassword" placeholder="Password" required>
+            <button type="submit" class="btn btn-primary btn-block">Login as Admin</button>
+          </form>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

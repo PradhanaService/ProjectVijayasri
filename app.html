@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Library Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container">
+      <a href="#home" class="brand">
+        <span class="brand-mark">OL</span>
+        <div>
+          <strong>Online Library</strong>
+          <small>Management System</small>
+        </div>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home" id="navHomeLink">Home</a>
+        <a href="#about" id="navAboutLink">About</a>
+        <a href="#catalogue" id="navCatalogueLink">Catalogue</a>
+        <button id="appLogoutBtn" class="btn btn-secondary hidden">Logout</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero-section">
+      <div class="container">
+        <div class="hero-copy">
+          <p class="eyebrow">Private Academic Reading Space</p>
+          <h1>Online Library Management System</h1>
+          <p class="hero-text">
+            A calm, organized digital library experience for students to explore books,
+            manage borrowing, and stay connected with their reading goals.
+          </p>
+          <form class="hero-search" id="heroSearchForm">
+            <input type="text" id="heroSearchInput" placeholder="Search books by title or author">
+            <button type="submit">Search Library</button>
+          </form>
+          <div class="quick-actions">
+            <a href="#catalogue" class="btn btn-primary">Browse Books</a>
+            <a href="#about" class="btn btn-secondary">About Library</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="featuredSection">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Recommended Collection</p>
+          <h2>Featured Books</h2>
+        </div>
+        <div class="featured-grid" id="featuredBooks"></div>
+      </div>
+    </section>
+
+    <section id="about" class="section section-muted">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">About The Library</p>
+          <h2>Built for focused learning and reliable access</h2>
+        </div>
+        <div class="about-grid">
+          <article class="info-card">
+            <h3>About Us</h3>
+            <p>
+              Our private library offers a peaceful environment, organized lending services,
+              and curated collections for school and college students. The system is designed
+              to make book discovery and borrowing simple.
+            </p>
+          </article>
+          <article class="info-card">
+            <h3>Library Rules</h3>
+            <ul class="simple-list">
+              <li>Maintain silence inside the reading area.</li>
+              <li>Return borrowed books on or before the due date.</li>
+              <li>Handle books carefully and report any damage.</li>
+              <li>Carry your membership ID while issuing books.</li>
+            </ul>
+          </article>
+          <article class="info-card">
+            <h3>Membership Benefits</h3>
+            <ul class="simple-list">
+              <li>Borrow multiple books at once.</li>
+              <li>Access curated academic and fiction shelves.</li>
+              <li>Request books for upcoming exams or projects.</li>
+              <li>Track issue dates and due dates online.</li>
+            </ul>
+          </article>
+          <article class="info-card">
+            <h3>Services Offered</h3>
+            <ul class="simple-list">
+              <li>Book issue and return support</li>
+              <li>Reading room access</li>
+              <li>Catalogue browsing with filters</li>
+              <li>Basic member and admin management</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogue" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Book Catalogue</p>
+          <h2>Find the right book quickly</h2>
+        </div>
+        <div class="filter-bar">
+          <input type="text" id="searchInput" placeholder="Search by title or author">
+          <select id="categoryFilter">
+            <option value="All">All Categories</option>
+          </select>
+          <select id="availabilityFilter">
+            <option value="All">All Status</option>
+            <option value="Available">Available</option>
+            <option value="Issued">Issued</option>
+          </select>
+        </div>
+        <div class="catalogue-meta">
+          <p id="catalogueCount">0 books found</p>
+        </div>
+        <div class="book-grid" id="bookGrid"></div>
+      </div>
+    </section>
+
+    <section id="member" class="section section-muted hidden">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Member Section</p>
+          <h2>Manage borrowing with a simple dashboard</h2>
+        </div>
+        <div class="dashboard-panel">
+          <div class="panel-header">
+            <div>
+              <h3>Member Dashboard</h3>
+              <p id="memberWelcome">Please login from the separate login page to view your borrowed books.</p>
+            </div>
+          </div>
+
+          <div class="member-request-box">
+            <input type="text" id="bookRequestInput" placeholder="Request a book title">
+            <button id="requestBookBtn" class="btn btn-secondary">Request Book</button>
+          </div>
+
+          <div class="dashboard-cards">
+            <article class="stat-card">
+              <span>Borrowed Books</span>
+              <strong id="borrowedCount">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Due Soon</span>
+              <strong id="dueSoonCount">0</strong>
+            </article>
+          </div>
+
+          <div class="table-card">
+            <h4>Borrowed Books</h4>
+            <div id="memberBorrowedBooks" class="table-list empty-state">
+              Login to see your borrowed books and due dates.
+            </div>
+          </div>
+
+          <div class="table-card">
+            <h4>Your Book Requests</h4>
+            <div id="memberRequests" class="table-list empty-state">
+              No requests yet.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin" class="section hidden">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Admin Dashboard</p>
+          <h2>Library management controls</h2>
+        </div>
+
+        <div id="adminAccessMessage" class="info-card admin-access-card hidden">
+          <h3>Admin Access Required</h3>
+          <p>Please login from the separate admin login page to manage books, members, and circulation.</p>
+          <a href="admin-login.html" class="btn btn-primary">Go to Admin Login</a>
+        </div>
+
+        <div class="admin-grid" id="adminGrid">
+          <article class="table-card">
+            <h3>Add Books</h3>
+            <p class="admin-copy">Add a new title to the catalogue using the book form.</p>
+            <div class="admin-actions" id="adminActions">
+              <button id="addBookBtn" class="btn btn-primary">Add New Book</button>
+            </div>
+          </article>
+
+          <article class="table-card">
+            <div class="card-title-row">
+              <h3>Delete Books</h3>
+              <span id="adminBookCount" class="pill">0 Books</span>
+            </div>
+            <div id="adminBookList" class="admin-list"></div>
+          </article>
+
+          <article class="table-card">
+            <h3>Issue Books To Members</h3>
+            <form id="issueForm" class="stack-form">
+              <select id="issueBookSelect" required></select>
+              <select id="issueMemberSelect" required></select>
+              <input type="date" id="dueDateInput" required>
+              <button type="submit" class="btn btn-primary">Issue Book</button>
+            </form>
+            <div id="issuedBooksList" class="admin-list compact-list"></div>
+          </article>
+
+          <article class="table-card">
+            <div class="card-title-row">
+              <h3>Book Requests</h3>
+              <span id="requestCount" class="pill">0 Requests</span>
+            </div>
+            <div id="adminRequestList" class="admin-list compact-list"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="bookModal">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add New Book</h3>
+        <button id="closeModalBtn" class="icon-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="bookForm" class="stack-form">
+        <input type="hidden" id="bookEditId">
+        <input type="text" id="bookTitle" placeholder="Book title" required>
+        <input type="text" id="bookAuthor" placeholder="Author name" required>
+        <input type="text" id="bookCategory" placeholder="Category" required>
+        <input type="text" id="bookCode" placeholder="Book ID" required>
+        <input type="file" id="bookCoverFile" accept="image/*" required>
+        <input type="number" id="bookQuantity" placeholder="Total quantity" min="1" required>
+        <textarea id="bookDescription" rows="4" placeholder="Short description" required></textarea>
+        <button type="submit" class="btn btn-primary">Save Book</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Access | Online Library Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="login-layout container">
+      <div class="login-intro">
+        <p class="eyebrow">Member Access</p>
+        <h1>Login or register as a library member</h1>
+        <p>
+          Members can view borrowed books, due dates, and place book requests from
+          their dashboard after signing in.
+        </p>
+        <div class="side-panel-actions">
+          <a href="index.html" class="btn btn-secondary">Back to Role Selection</a>
+        </div>
+      </div>
+
+      <div class="login-panels">
+        <article class="auth-panel login-panel">
+          <h3>Member Login</h3>
+          <p>Sign in with your registered member account.</p>
+          <form id="userLoginForm" class="stack-form">
+            <input type="email" id="userLoginEmail" placeholder="Email address" required>
+            <input type="password" id="userLoginPassword" placeholder="Password" required>
+            <button type="submit" class="btn btn-primary btn-block">Login as Member</button>
+          </form>
+        </article>
+
+        <article class="auth-panel login-panel">
+          <h3>New Member Registration</h3>
+          <p>Create your member account to start using the library portal.</p>
+          <form id="userRegisterForm" class="stack-form">
+            <input type="text" id="userRegisterName" placeholder="Full name" required>
+            <input type="email" id="userRegisterEmail" placeholder="Email address" required>
+            <input type="password" id="userRegisterPassword" placeholder="Password" required>
+            <button type="submit" class="btn btn-primary btn-block">Register as Member</button>
+          </form>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
